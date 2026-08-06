@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Indian Menu</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fcf8f2;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .menu-card {
+            background: white;
+            width: 100%;
+            max-width: 550px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            padding: 35px;
+            border-left: 8px solid #ff9933;
+        }
+        h1 {
+            text-align: center;
+            color: #138808;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .tagline {
+            text-align: center;
+            font-style: italic;
+            color: #777;
+            margin-bottom: 30px;
+            display: block;
+        }
+        .section-title {
+            background: #fdf2e9;
+            color: #d35400;
+            padding: 10px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        .item-info { display: flex; align-items: center; gap: 8px; }
+        .veg-icon { width: 12px; height: 12px; border: 1px solid green; display: flex; align-items: center; justify-content: center; }
+        .veg-dot { width: 6px; height: 6px; background: green; border-radius: 50%; }
+        .nonveg-icon { width: 12px; height: 12px; border: 1px solid #b02a37; display: flex; align-items: center; justify-content: center; }
+        .nonveg-dot { width: 6px; height: 6px; background: #b02a37; border-radius: 50%; }
+        
+        .item-name { font-weight: 600; color: #333; }
+        .price { color: #b02a37; font-weight: bold; }
+        .description { font-size: 0.85rem; color: #666; margin-bottom: 15px; padding-left: 22px; }
+    </style>
+</head>
+<body>
+
+<div class="menu-card">
+    <h1>The Royal Rasoi</h1>
+    <span class="tagline">Authentic Indian Flavors</span>
+
+    <!-- 1. Breakfast -->
+    <div class="section-title">1. Breakfast</div>
+    <div class="item-row">
+        <div class="item-info"><div class="veg-icon"><div class="veg-dot"></div></div> <span class="item-name">Chole Bhature</span></div>
+        <span class="price">₹150</span>
+    </div>
+    <p class="description">Spiced chickpea curry served with two fluffy fried breads.</p>
+
+    <!-- 2. Lunch -->
+    <div class="section-title">2. Lunch</div>
+    <div class="item-row">
+        <div class="item-info"><div class="veg-icon"><div class="veg-dot"></div></div> <span class="item-name">Special Veg Thali</span></div>
+        <span class="price">₹280</span>
+    </div>
+    <p class="description">Paneer, Dal, Mix Veg, Rice, 2 Rotis, Raita & Gulab Jamun.</p>
+
+    <!-- 3. Dinner (Expanded) -->
+    <div class="section-title">3. Dinner Specialties</div>
+    
+    <div class="item-row">
+        <div class="item-info"><div class="nonveg-icon"><div class="nonveg-dot"></div></div> <span class="item-name">Butter Chicken (Half/Full)</span></div>
+        <span class="price">₹350/600</span>
+    </div>
+    <p class="description">Tandoori chicken in a creamy, velvety tomato gravy.</p>
+
+    <div class="item-row">
+        <div class="item-info"><div class="veg-icon"><div class="veg-dot"></div></div> <span class="item-name">Mushroom Matar Malai</span></div>
+        <span class="price">₹290</span>
+    </div>
+    <p class="description">Fresh mushrooms and peas in a rich cashew-cream sauce.</p>
+
+    <div class="item-row">
+        <div class="item-info"><div class="nonveg-icon"><div class="nonveg-dot"></div></div> <span class="item-name">Mutton Rogan Josh</span></div>
+        <span class="price">₹450</span>
+    </div>
+    <p class="description">Kashmiri style slow-cooked lamb in aromatic spices.</p>
+
+    <div class="item-row">
+        <div class="item-info"><div class="veg-icon"><div class="veg-dot"></div></div> <span class="item-name">Garlic Butter Naan</span></div>
+        <span class="price">₹60</span>
+    </div>
+    <p class="description">Tandoor-baked flatbread topped with garlic and butter.</p>
+
+    <!-- 4. Beverages (Expanded) -->
+    <div class="section-title">Beverages</div>
+    
+    <div class="item-row">
+        <div class="item-info"><span class="item-name">Kesar Pista Lassi</span></div>
+        <span class="price">₹110</span>
+    </div>
+    <p class="description">Chilled yogurt drink with saffron and pistachios.</p>
+
+    <div class="item-row">
+        <div class="item-info"><span class="item-name">Fresh Lime Soda (Sweet/Salt)</span></div>
+        <span class="price">₹70</span>
+    </div>
+    <p class="description">Refreshing bubbly lime water.</p>
+
+    <div class="item-row">
+        <div class="item-info"><span class="item-name">Adrak Wali Chai</span></div>
+        <span class="price">₹45</span>
+    </div>
+    <p class="description">Hot Indian tea infused with fresh ginger.</p>
+
+    <div class="item-row">
+        <div class="item-info"><span class="item-name">Cold Coffee with Ice Cream</span></div>
+        <span class="price">₹140</span>
+    </div>
+    <p class="description">Creamy blended coffee topped with vanilla scoop.</p>
+</div>
+
+</body>
+</html>
