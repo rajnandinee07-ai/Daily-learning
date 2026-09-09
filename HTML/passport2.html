@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Passport Application Form</title>
+  <style>
+    /* Very basic styling for readability */
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 20px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    fieldset {
+      border: 1px solid #ddd;
+      margin-bottom: 15px;
+      padding: 10px;
+    }
+    legend {
+      font-weight: bold;
+      color: #444;
+    }
+    label {
+      display: block;
+      margin-top: 8px;
+      font-weight: bold;
+    }
+    input[type="text"],
+    input[type="date"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      box-sizing: border-box; /* ensures padding doesn’t increase width */
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      background-color: #0066cc;
+      color: #fff;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: #0052a3;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Passport Application Form</h1>
+
+<!-- The action attribute should point to a server‑side script that will process the data -->
+<form action="/submit_passport" method="post">
+
+  <!-- Personal Details -->
+  <fieldset>
+    <legend>Personal Details</legend>
+
+    <label for="firstName">First Name</label>
+    <input type="text" id="firstName" name="firstName" required>
+
+    <label for="lastName">Last Name</label>
+    <input type="text" id="lastName" name="lastName" required>
+
+    <label for="dob">Date of Birth</label>
+    <input type="date" id="dob" name="dob" required>
+
+    <label for="gender">Gender</label>
+    <select id="gender" name="gender" required>
+      <option value="">-- Select --</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+      <option value="other">Other</option>
+    </select>
+
+    <label for="maritalStatus">Marital Status</label>
+    <select id="maritalStatus" name="maritalStatus">
+      <option value="">-- Select --</option>
+      <option value="single">Single</option>
+      <option value="married">Married</option>
+      <option value="divorced">Divorced</option>
+      <option value="widowed">Widowed</option>
+    </select>
+
+    <label for="birthPlace">Place of Birth</label>
+    <input type="text" id="birthPlace" name="birthPlace" required>
+
+    <label for="nationality">Nationality</label>
+    <input type="text" id="nationality" name="nationality" required>
+  </fieldset>
+
+  <!-- Passport Details -->
+  <fieldset>
+    <legend>Passport Details</legend>
+
+    <label for="passportType">Passport Type</label>
+    <select id="passportType" name="passportType" required>
+      <option value="">-- Select --</option>
+      <option value="ordinary">Ordinary Passport</option>
+      <option value="official">Official Passport</option>
+      <option value="diplomatic">Diplomatic Passport</option>
+    </select>
+
+    <label for="issueDate">Date of Issue (if re‑issuing)</label>
+    <input type="date" id="issueDate" name="issueDate">
+
+    <label for="expiryDate">Expiry Date (if re‑issuing)</label>
+    <input type="date" id="expiryDate" name="expiryDate">
+
+    <label for="oldPassportNumber">Old Passport Number (if any)</label>
+    <input type="text" id="oldPassportNumber" name="oldPassportNumber">
+  </fieldset>
+
+  <!-- Contact Information -->
+  <fieldset>
+    <legend>Contact Information</legend>
+
+    <label for="address">Residential Address</label>
+    <textarea id="address" name="address" rows="3" required></textarea>
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" pattern="[0-9+\-\s]{7,}" placeholder="+1 234 567 8900" required>
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" required>
+  </fieldset>
+
+  <!-- Additional Info (optional) -->
+  <fieldset>
+    <legend>Additional Information</legend>
+
+    <label for="citizenship">Citizenship Status</label>
+    <input type="text" id="citizenship" name="citizenship">
+
+    <label for="comments">Any Additional Comments</label>
+    <textarea id="comments" name="comments" rows="2"></textarea>
+  </fieldset>
+
+  <button type="submit" class="btn">Submit Application</button>
+
+</form>
+
+</body>
+</html>

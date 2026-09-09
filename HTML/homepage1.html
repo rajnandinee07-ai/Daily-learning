@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Analyzer | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-pink: #fdf2f5;
+            --accent-pink: #ffb6c1;
+            --deep-pink: #f08080;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Quicksand', sans-serif; }
+
+        body {
+            background-color: var(--bg-pink);
+            background-image: radial-gradient(#ffb6c1 0.5px, transparent 0.5px), radial-gradient(#ffb6c1 0.5px, var(--bg-pink) 0.5px);
+            background-size: 30px 30px;
+            height: 100vh;
+            overflow: hidden;
+            color: #555;
+        }
+
+        /* --- TOP NAVIGATION --- */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            position: absolute;
+            top: 0; width: 100%; z-index: 10;
+        }
+
+        .menu-btn { font-size: 1.8rem; cursor: pointer; color: var(--deep-pink); }
+        .assistant-btn {
+            background: var(--white);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--deep-pink);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid var(--accent-pink);
+        }
+
+        /* --- SIDEBAR DASHBOARD --- */
+        .sidebar {
+            position: fixed;
+            top: 0; left: -320px;
+            width: 300px; height: 100%;
+            background: var(--white);
+            z-index: 100;
+            transition: 0.4s;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .sidebar.active { left: 0; }
+        .sidebar-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .close-btn { font-size: 1.5rem; cursor: pointer; color: var(--deep-pink); }
+
+        .menu-section { margin-bottom: 20px; }
+        .menu-title { font-weight: 700; color: var(--deep-pink); font-size: 0.9rem; margin-bottom: 10px; border-bottom: 1px solid var(--bg-pink); padding-bottom: 5px; }
+        .menu-item { 
+            padding: 10px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; 
+            transition: 0.2s; display: block; text-decoration: none; color: inherit;
+        }
+        .menu-item:hover { background: var(--bg-pink); }
+        .sub-item { padding-left: 25px; font-size: 0.8rem; color: #777; }
+
+        /* --- MAIN CONTENT / CAMERA --- */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding-top: 60px;
+        }
+
+        .camera-viewport {
+            width: 280px; height: 280px;
+            background: #000;
+            border-radius: 50%;
+            border: 8px solid var(--white);
+            box-shadow: 0 15px 40px rgba(255, 182, 193, 0.4);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #video { width: 100%; height: 100%; object-fit: cover; }
+
+        .start-btn {
+            margin-top: 30px;
+            background: var(--accent-pink);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 182, 193, 0.5);
+            transition: 0.3s;
+        }
+        .start-btn:hover { transform: scale(1.05); background: var(--deep-pink); }
+
+        /* --- BOTTOM PROFILE LOGO --- */
+        .bottom-profile {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px; height: 70px;
+            background: var(--white);
+            border-radius: 50%;
+            border: 4px solid var(--accent-pink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        .bottom-profile img { width: 80%; height: 80%; border-radius: 50%; }
+
+        .doodle { position: absolute; opacity: 0.4; pointer-events: none; z-index: 1; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu 🎀</h3>
+            <span class="close-btn" onclick="toggleMenu()">✕</span>
+        </div>
+        
+        <div class="menu-section">
+            <a href="#" class="menu-item" style="background: var(--accent-pink); color: white; font-weight: 700;">1. Start Analysis 🚀</a>
+            <a href="#" class="menu-item">2. Quick Self Test 📝</a>
+        </div>
+
+        <div class="menu-section">
+            <p class="menu-title">3. Skin Care Section ✨</p>
+            <div class="menu-item sub-item">↳ Acne Analysis</div>
+            <div class="menu-item sub-item">↳ Pigmentation</div>
+            <div class="menu-item sub-item">↳ Dryness & Sensitivity</div>
+            <div class="menu-item sub-item">↳ Dark Circles</div>
+            <div class="menu-item sub-item">↳ Skin Aging</div>
+        </div>
+
+        <div class="menu-section">
+            <p class="menu-title">4. Hair Care Section 🌿</p>
+            <div class="menu-item sub-item">↳ Hair Fall Routine</div>
+            <div class="menu-item sub-item">↳ Dandruff Solution</div>
+            <div class="menu-item sub-item">↳ Frizzy Hair Care</div>
+            <div class="menu-item sub-item">↳ Oily Scalp</div>
+            <div class="menu-item sub-item">↳ Hair Thinning</div>
+        </div>
+
+        <div class="menu-section">
+            <a href="#" class="menu-item">5. Personalized Recommendations 🎁</a>
+        </div>
+
+        <div class="menu-section">
+            <p class="menu-title">6. Progress Tracker 📈</p>
+            <div class="menu-item sub-item">↳ Before & After Photos</div>
+            <div class="menu-item sub-item">↳ Weekly Improvement Chart</div>
+            <div class="menu-item sub-item">↳ Skin/Hair Scope</div>
+        </div>
+    </div>
+
+    <nav class="top-nav">
+        <div class="menu-btn" onclick="toggleMenu()">☰</div>
+        <div class="assistant-btn">
+            <span>NAG MODES</span>
+            <span style="font-size: 1.2rem;">🤖</span>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <span class="doodle" style="top: 20%; left: 10%; font-size: 2rem;">✨</span>
+        <span class="doodle" style="top: 25%; right: 15%; font-size: 1.5rem;">🌸</span>
+        
+        <div class="camera-viewport">
+            <video id="video" autoplay playsinline></video>
+            <div style="position: absolute; bottom: 10px; color: white; font-size: 0.6rem; background: rgba(0,0,0,0.3); padding: 2px 8px; border-radius: 10px;">LIVE ANALYSIS</div>
+        </div>
+
+        <button class="start-btn">START ANALYSIS</button>
+    </div>
+
+    <div class="bottom-profile">
+        <img src="https://cdn-icons-png.flaticon.com/512/666/666201.png" alt="Profile">
+    </div>
+
+    <script>
+        // Toggle Sidebar
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        // Access Camera
+        const video = document.getElementById('video');
+
+        async function initCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+            } catch (err) {
+                console.error("Error accessing camera: ", err);
+                alert("Camera access denied. Please enable it for analysis!");
+            }
+        }
+
+        // Start camera on load
+        window.onload = initCamera;
+    </script>
+</body>
+</html>
